@@ -1,0 +1,40 @@
+[package]
+name = "clippy"
+version = "0.1.0"
+description = "A cross-platform clipboard history manager"
+edition = "2021"
+
+[lib]
+name = "clippy_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api", "tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+arboard = "3"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["full"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+log = "0.4"
+env_logger = "0.11"
+base64 = "0.22"
+thiserror = "2"
+
+[features]
+# This feature is used for production builds or when a dev server is not specified,
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+
+# Direct access to NSApplication on macOS: tauri only exposes set_activation_policy,
+# not an activate() equivalent, and the panel cannot take key focus unless the app
+# is actually activated when shown.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = "0.3"
